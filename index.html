@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ibraham Goldstein Law Office | Client Information & Legal Request Form</title>
+  <meta name="description" content="Luxury dark-themed legal intake and case request form for Ibraham Goldstein Law Office, designed for FiveM RP with local storage management and printable case records." />
+  <style>
+    :root {
+      --bg: #09090a;
+      --bg-soft: #101012;
+      --panel: rgba(17, 17, 19, 0.78);
+      --panel-strong: rgba(20, 20, 22, 0.92);
+      --line: rgba(199, 157, 77, 0.18);
+      --line-strong: rgba(199, 157, 77, 0.38);
+      --gold: #c79d4d;
+      --gold-soft: #e2be7a;
+      --bronze: #8f6b3f;
+      --text: #f5f0e7;
+      --muted: #b9ad99;
+      --muted-2: #8d8376;
+      --danger: #d96b6b;
+      --success: #7fd6a3;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      --glow: 0 0 0 1px rgba(199, 157, 77, 0.14), 0 0 22px rgba(199, 157, 77, 0.08);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition: 200ms ease;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(199, 157, 77, 0.12), transparent 24%),
+        radial-gradient(circle at left top, rgba(109, 84, 45, 0.18), transparent 28%),
+        linear-gradient(180deg, #0c0c0f 0%, #080809 45%, #050506 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(80px);
+      opacity: 0.22;
+    }
+
+    body::before {
+      top: -120px;
+      right: -80px;
+      width: 280px;
+      height: 280px;
+      background: rgba(199, 157, 77, 0.26);
+    }
+
+    body::after {
+      left: -100px;
+      bottom: 0;
+      width: 300px;
+      height: 300px;
+      background: rgba(142, 106, 63, 0.18);
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(1240px, calc(100% - 32px));
+      margin: 28px auto 60px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(24, 24, 27, 0.84), rgba(10, 10, 12, 0.9));
+      box-shadow: var(--shadow), var(--glow);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(125deg, rgba(199, 157, 77, 0.11), transparent 25%),
+        linear-gradient(0deg, transparent, rgba(255,255,255,0.015));
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 22px;
+      align-items: center;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      padding: 10px 14px;
+      border: 1px solid rgba(199, 157, 77, 0.22);
+      border-radius: 999px;
+      background: rgba(199, 157, 77, 0.06);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4.1vw, 4rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+
+    .hero h1 span {
+      display: block;
+      background: linear-gradient(180deg, #fff4df 0%, #c79d4d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 8px 34px rgba(199, 157, 77, 0.08);
+    }
+
+    .hero p {
+      margin: 16px 0 0;
+      max-width: 780px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .crest-card {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      border-radius: 24px;
+      border: 1px solid rgba(199, 157, 77, 0.18);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      padding: 24px;
+      min-height: 100%;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    .crest {
+      width: 100%;
+      min-height: 180px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(199, 157, 77, 0.16);
+      background:
+        radial-gradient(circle at top, rgba(199, 157, 77, 0.16), transparent 35%),
+        linear-gradient(180deg, rgba(22, 22, 25, 0.95), rgba(10, 10, 12, 0.94));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .crest::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(199, 157, 77, 0.12);
+    }
+
+    .crest svg {
+      width: 120px;
+      height: 120px;
+      opacity: 0.94;
+      filter: drop-shadow(0 0 18px rgba(199, 157, 77, 0.15));
+    }
+
+    .crest-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(16, 16, 18, 0.86), rgba(8, 8, 10, 0.88));
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow), var(--glow);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+    }
+
+    .form-panel {
+      padding: 26px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 22px 26px 0;
+    }
+
+    .panel-title-wrap h2,
+    .section-title {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle,
+    .panel-title-wrap p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      min-width: 150px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(199, 157, 77, 0.16);
+      background: rgba(255,255,255,0.025);
+    }
+
+    .stat .label {
+      display: block;
+      color: var(--muted-2);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 6px;
+    }
+
+    .stat strong {
+      font-size: 1.25rem;
+      color: var(--gold-soft);
+    }
+
+    form {
+      margin-top: 18px;
+    }
+
+    .section {
+      border: 1px solid rgba(255,255,255,0.04);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+      position: relative;
+    }
+
+    .section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 22px;
+      width: 86px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(199, 157, 77, 0.8), transparent);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: inline-grid;
+      place-items: center;
+      background: rgba(199, 157, 77, 0.08);
+      border: 1px solid rgba(199, 157, 77, 0.18);
+      color: var(--gold-soft);
+      font-size: 1.1rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      grid-column: span 12;
+    }
+
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-3 { grid-column: span 3; }
+    .span-8 { grid-column: span 8; }
+
+    label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 14px 15px;
+      outline: none;
+      font: inherit;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition), background var(--transition);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #867a6d;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(199, 157, 77, 0.52);
+      box-shadow: 0 0 0 4px rgba(199, 157, 77, 0.08), 0 0 24px rgba(199, 157, 77, 0.08);
+      background: rgba(255,255,255,0.04);
+      transform: translateY(-1px);
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--gold);
+      cursor: pointer;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .helper {
+      color: var(--muted-2);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      padding-top: 6px;
+    }
+
+    button,
+    .button-link {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font: inherit;
+      border-radius: 14px;
+      padding: 13px 18px;
+      transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition), background var(--transition), border-color var(--transition);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    button:hover,
+    .button-link:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #d7b06a, #b8883b);
+      color: #17120b;
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(199, 157, 77, 0.24);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.09);
+    }
+
+    .btn-danger {
+      background: rgba(217, 107, 107, 0.12);
+      color: #ffb2b2;
+      border: 1px solid rgba(217, 107, 107, 0.2);
+    }
+
+    .btn-ghost {
+      background: rgba(199, 157, 77, 0.06);
+      color: var(--gold-soft);
+      border: 1px solid rgba(199, 157, 77, 0.18);
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr 0.5fr;
+      gap: 14px;
+      padding: 18px 26px 20px;
+      align-items: end;
+    }
+
+    .toolbar .field {
+      margin: 0;
+    }
+
+    .records {
+      display: grid;
+      gap: 14px;
+      padding: 0 26px 26px;
+    }
+
+    .empty-state {
+      border: 1px dashed rgba(199, 157, 77, 0.2);
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .record {
+      border: 1px solid rgba(255,255,255,0.06);
+      background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.02));
+      border-radius: 20px;
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+      animation: fadeUp 300ms ease;
+    }
+
+    .record-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .record-title {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .record-title h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .record-sub {
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-size: 0.92rem;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+    }
+
+    .badge.priority-high,
+    .badge.status-active,
+    .badge.status-incarcerated {
+      color: #fff0ca;
+      border-color: rgba(199, 157, 77, 0.3);
+      background: rgba(199, 157, 77, 0.1);
+    }
+
+    .badge.priority-urgent {
+      color: #ffd1d1;
+      border-color: rgba(217, 107, 107, 0.3);
+      background: rgba(217, 107, 107, 0.1);
+    }
+
+    .record-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mini {
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.05);
+      background: rgba(255,255,255,0.025);
+      padding: 14px;
+      min-height: 100%;
+    }
+
+    .mini span {
+      display: block;
+      color: var(--muted-2);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    .mini strong,
+    .mini p {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .record-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toast-wrap {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 999;
+      display: grid;
+      gap: 10px;
+      width: min(92vw, 360px);
+    }
+
+    .toast {
+      border-radius: 18px;
+      padding: 14px 16px;
+      border: 1px solid rgba(127, 214, 163, 0.22);
+      background: rgba(14, 26, 18, 0.88);
+      box-shadow: var(--shadow);
+      color: #e9fff0;
+      animation: fadeUp 280ms ease;
+    }
+
+    .toast strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .status-banner {
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(199, 157, 77, 0.16);
+      background: rgba(199, 157, 77, 0.05);
+      color: var(--muted);
+      display: none;
+    }
+
+    .status-banner.active {
+      display: block;
+    }
+
+    .footer-note {
+      color: var(--muted-2);
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .toolbar,
+      .record-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel-header {
+        padding-right: 20px;
+      }
+
+      .form-panel,
+      .toolbar,
+      .records,
+      .panel-header {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .shell {
+        width: min(100% - 18px, 1240px);
+        margin-top: 12px;
+      }
+
+      .hero,
+      .form-panel {
+        padding: 18px;
+      }
+
+      .section {
+        padding: 18px;
+      }
+
+      .span-6,
+      .span-4,
+      .span-3,
+      .span-8 {
+        grid-column: span 12;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .actions,
+      .record-actions {
+        justify-content: stretch;
+      }
+
+      .actions button,
+      .record-actions button {
+        width: 100%;
+      }
+
+      .record-top {
+        align-items: stretch;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111 !important;
+      }
+
+      .shell,
+      .toast-wrap {
+        width: 100% !important;
+        margin: 0 !important;
+      }
+
+      .hero,
+      .toolbar,
+      .record-actions,
+      .footer-note,
+      .panel-header .stats,
+      .status-banner,
+      .actions {
+        display: none !important;
+      }
+
+      .panel,
+      .section,
+      .record,
+      .mini {
+        box-shadow: none !important;
+        background: #fff !important;
+        color: #111 !important;
+        border-color: #ccc !important;
+      }
+
+      input,
+      textarea,
+      select {
+        border: 1px solid #bbb !important;
+        background: #fff !important;
+        color: #111 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">⚖ Elite Counsel Intake Interface</div>
+          <h1>
+            Ibraham Goldstein <span>Law Office</span>
+          </h1>
+          <p>
+            <strong>City Attorney / Private Criminal Defense</strong><br />
+            Confidential client intake and legal request processing interface built for immersive FiveM RP. Designed for high-profile defense matters, discreet consultations, court strategy, and government-facing legal filings.
+          </p>
+          <div class="hero-tags">
+            <div class="tag">◆ Executive Intake</div>
+            <div class="tag">◆ Secure Local Record Vault</div>
+            <div class="tag">◆ Court-Ready Print View</div>
+          </div>
+        </div>
+        <aside class="crest-card">
+          <div class="crest" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M60 12L92 25V52C92 73.5 78.8 92.7 60 102C41.2 92.7 28 73.5 28 52V25L60 12Z" stroke="#E7C787" stroke-width="3"/>
+              <path d="M60 31V79" stroke="#E7C787" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M45 40.5H75" stroke="#E7C787" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M37 48.5C41.5 45.5 49 44 60 44C71 44 78.5 45.5 83 48.5" stroke="#C79D4D" stroke-width="3" stroke-linecap="round"/>
+              <path d="M44 63C48.4 66.2 53.8 67.8 60 67.8C66.2 67.8 71.6 66.2 76 63" stroke="#C79D4D" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="crest-meta">
+            <div>
+              <strong style="display:block; color: var(--gold-soft); margin-bottom: 6px;">Discretion. Strategy. Authority.</strong>
+              Intake records remain stored locally in the browser for roleplay office use.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2>Client Information & Legal Request Form</h2>
+            <p>Complete the intake below to open a new matter, update an existing file, or prepare a printable case summary for office review.</p>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <span class="label">Stored Records</span>
+              <strong id="recordCount">0</strong>
+            </div>
+            <div class="stat">
+              <span class="label">Editing Status</span>
+              <strong id="editStatus">New File</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-panel">
+          <div id="editingBanner" class="status-banner" aria-live="polite"></div>
+
+          <form id="clientForm">
+            <input type="hidden" id="recordId" />
+
+            <section class="section">
+              <div class="section-head">
+                <div class="section-heading">
+                  <div class="section-icon">🎭</div>
+                  <div>
+                    <h3 class="section-title">FiveM RP Character Information</h3>
+                    <p class="section-subtitle">Character identity and in-city legal profile for intake, representation, and courtroom preparation.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="fields">
+                <div class="field span-6">
+                  <label for="characterFullName">Character full name</label>
+                  <input id="characterFullName" name="characterFullName" type="text" placeholder="e.g. Marco DeLuca" required />
+                </div>
+                <div class="field span-3">
+                  <label for="characterPhoneNumber">Character phone number</label>
+                  <input id="characterPhoneNumber" name="characterPhoneNumber" type="text" placeholder="e.g. 555-7621" />
+                </div>
+                <div class="field span-3">
+                  <label for="characterCid">Character CID / State ID</label>
+                  <input id="characterCid" name="characterCid" type="text" placeholder="e.g. CID-8742" required />
+                </div>
+                <div class="field span-4">
+                  <label for="employerBusiness">Employer / business</label>
+                  <input id="employerBusiness" name="employerBusiness" type="text" placeholder="e.g. Vespucci Imports" />
+                </div>
+                <div class="field span-4">
+                  <label for="gangAffiliation">Gang affiliation (optional)</label>
+                  <input id="gangAffiliation" name="gangAffiliation" type="text" placeholder="Leave blank if not disclosed" />
+                </div>
+                <div class="field span-4">
+                  <label for="priorCharges">Prior charges / convictions</label>
+                  <input id="priorCharges" name="priorCharges" type="text" placeholder="e.g. Prior speeding misdemeanor, sealed theft charge" />
+                </div>
+                <div class="field span-4">
+                  <label for="activeWarrants">Active warrants</label>
+                  <select id="activeWarrants" name="activeWarrants">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="Unknown">Unknown</option>
+                  </select>
+                </div>
+                <div class="field span-4">
+                  <label for="incarcerationStatus">Current incarceration status</label>
+                  <select id="incarcerationStatus" name="incarcerationStatus">
+                    <option value="Not Incarcerated">Not Incarcerated</option>
+                    <option value="Detained Pending Hearing">Detained Pending Hearing</option>
+                    <option value="Serving Sentence">Serving Sentence</option>
+                    <option value="Released on Bail">Released on Bail</option>
+                    <option value="Under Investigation">Under Investigation</option>
+                  </select>
+                </div>
+                <div class="field span-4">
+                  <label for="currentLocation">Current location / holding facility</label>
+                  <input id="currentLocation" name="currentLocation" type="text" placeholder="e.g. Mission Row Holding / Pillbox / At Liberty" />
+                </div>
+              </div>
+            </section>
+
+            <section class="section">
+              <div class="section-head">
+                <div class="section-heading">
+                  <div class="section-icon">📁</div>
+                  <div>
+                    <h3 class="section-title">Legal Matter / Request Details</h3>
+                    <p class="section-subtitle">Summarize the legal issue, charges, opposing parties, and the outcome the client expects from counsel.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="fields">
+                <div class="field span-4">
+                  <label for="requestType">Type of request</label>
+                  <select id="requestType" name="requestType" required>
+                    <option value="Criminal Defense">Criminal Defense</option>
+                    <option value="Bail Hearing">Bail Hearing</option>
+                    <option value="Record Expungement">Record Expungement</option>
+                    <option value="Court Representation">Court Representation</option>
+                    <option value="Legal Consultation">Legal Consultation</option>
+                    <option value="Lawsuit / Civil Matter">Lawsuit / Civil Matter</option>
+                    <option value="Government Matter">Government Matter</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="field span-4">
+                  <label for="incidentDate">Incident date</label>
+                  <input id="incidentDate" name="incidentDate" type="date" />
+                </div>
+                <div class="field span-4">
+                  <label for="courtDate">Court date</label>
+                  <input id="courtDate" name="courtDate" type="date" />
+                </div>
+                <div class="field span-6">
+                  <label for="arrestingOfficer">Arresting officer / agency</label>
+                  <input id="arrestingOfficer" name="arrestingOfficer" type="text" placeholder="e.g. Officer D. Hargrove / LSPD Major Crimes" />
+                </div>
+                <div class="field span-6">
+                  <label for="chargesFiled">Charges filed</label>
+                  <input id="chargesFiled" name="chargesFiled" type="text" placeholder="e.g. Evading, Reckless Driving, Unlawful Possession" />
+                </div>
+                <div class="field span-6">
+                  <label for="opposingParty">Opposing party</label>
+                  <input id="opposingParty" name="opposingParty" type="text" placeholder="e.g. State of San Andreas / Civil Plaintiff Name" />
+                </div>
+                <div class="field span-6">
+                  <label for="desiredOutcome">What outcome the client wants</label>
+                  <input id="desiredOutcome" name="desiredOutcome" type="text" placeholder="e.g. Charges reduced, immediate release, clean plea agreement" />
+                </div>
+                <div class="field span-12">
+                  <label for="caseSummary">Detailed case summary</label>
+                  <textarea id="caseSummary" name="caseSummary" placeholder="Provide a detailed narrative. Example: 'Client states traffic stop escalated after disputed probable cause. Bodycam allegedly omitted initial interaction. Seeking emergency review before arraignment.'"></textarea>
+                </div>
+              </div>
+            </section>
+
+            <section class="section">
+              <div class="section-head">
+                <div class="section-heading">
+                  <div class="section-icon">💳</div>
+                  <div>
+                    <h3 class="section-title">Retainer / Payment Information</h3>
+                    <p class="section-subtitle">Track fee arrangements, payment method, and any outstanding billing remarks.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="fields">
+                <div class="field span-3">
+                  <label for="retainerAmount">Retainer amount</label>
+                  <input id="retainerAmount" name="retainerAmount" type="number" min="0" step="0.01" placeholder="e.g. 25000" />
+                </div>
+                <div class="field span-3">
+                  <label for="paymentStatus">Payment status</label>
+                  <select id="paymentStatus" name="paymentStatus">
+                    <option value="Pending">Pending</option>
+                    <option value="Partially Paid">Partially Paid</option>
+                    <option value="Paid in Full">Paid in Full</option>
+                    <option value="Waived / Pro Bono">Waived / Pro Bono</option>
+                    <option value="Past Due">Past Due</option>
+                  </select>
+                </div>
+                <div class="field span-3">
+                  <label for="paymentMethod">Payment method</label>
+                  <select id="paymentMethod" name="paymentMethod">
+                    <option value="Cash">Cash</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="Check">Check</option>
+                    <option value="Crypto">Crypto</option>
+                    <option value="Invoice">Invoice</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="field span-3">
+                  <label for="outstandingBalance">Outstanding balance</label>
+                  <input id="outstandingBalance" name="outstandingBalance" type="number" min="0" step="0.01" placeholder="e.g. 5000" />
+                </div>
+                <div class="field span-12">
+                  <label for="billingNotes">Billing notes</label>
+                  <textarea id="billingNotes" name="billingNotes" placeholder="Example: 'Initial emergency retainer posted by family representative. Additional hearing prep billed separately.'"></textarea>
+                </div>
+              </div>
+            </section>
+
+            <section class="section">
+              <div class="section-head">
+                <div class="section-heading">
+                  <div class="section-icon">🏛</div>
+                  <div>
+                    <h3 class="section-title">Priority / Office Use</h3>
+                    <p class="section-subtitle">Internal triage, case assignment, and office-side legal workflow tracking.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="fields">
+                <div class="field span-3">
+                  <label for="priorityLevel">Priority level</label>
+                  <select id="priorityLevel" name="priorityLevel">
+                    <option value="Standard">Standard</option>
+                    <option value="High">High</option>
+                    <option value="Urgent">Urgent</option>
+                    <option value="Executive">Executive</option>
+                  </select>
+                </div>
+                <div class="field span-3">
+                  <label for="assignedAttorney">Assigned attorney</label>
+                  <select id="assignedAttorney" name="assignedAttorney">
+                    <option value="Ibraham Goldstein">Ibraham Goldstein</option>
+                    <option value="Associate Counsel">Associate Counsel</option>
+                    <option value="City Attorney Desk">City Attorney Desk</option>
+                    <option value="Pending Assignment">Pending Assignment</option>
+                  </select>
+                </div>
+                <div class="field span-3">
+                  <label for="caseStatus">Case status</label>
+                  <select id="caseStatus" name="caseStatus">
+                    <option value="Intake Received">Intake Received</option>
+                    <option value="Awaiting Review">Awaiting Review</option>
+                    <option value="Active">Active</option>
+                    <option value="Hearing Scheduled">Hearing Scheduled</option>
+                    <option value="Closed">Closed</option>
+                    <option value="Declined">Declined</option>
+                  </select>
+                </div>
+                <div class="field span-3">
+                  <label for="dateReceived">Date received</label>
+                  <input id="dateReceived" name="dateReceived" type="date" />
+                </div>
+                <div class="field span-12">
+                  <label for="internalNotes">Internal notes</label>
+                  <textarea id="internalNotes" name="internalNotes" placeholder="Internal office memorandum, strategy notes, witness priorities, evidentiary concerns, or courtroom scheduling remarks."></textarea>
+                </div>
+              </div>
+            </section>
+
+            <section class="section">
+              <div class="section-head">
+                <div class="section-heading">
+                  <div class="section-icon">✍</div>
+                  <div>
+                    <h3 class="section-title">Agreements</h3>
+                    <p class="section-subtitle">Required acknowledgments before final submission is logged to the local record vault.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="fields">
+                <div class="field span-12">
+                  <div class="checkbox-grid">
+                    <label class="checkbox-row">
+                      <input id="truthfulInfo" name="truthfulInfo" type="checkbox" required />
+                      <span>
+                        I confirm that the information provided is truthful and complete to the best of my knowledge.
+                      </span>
+                    </label>
+                    <label class="checkbox-row">
+                      <input id="noGuaranteeRepresentation" name="noGuaranteeRepresentation" type="checkbox" required />
+                      <span>
+                        I understand that submission of this intake does not guarantee representation, appointment, or engagement by Ibraham Goldstein Law Office.
+                      </span>
+                    </label>
+                  </div>
+                </div>
+                <div class="field span-6">
+                  <label for="signature">Signature</label>
+                  <input id="signature" name="signature" type="text" placeholder="Type full name as electronic signature" required />
+                  <div class="helper">For RP use, type the legal or character name used to authorize the intake.</div>
+                </div>
+                <div class="field span-6">
+                  <label for="dateSigned">Date signed</label>
+                  <input id="dateSigned" name="dateSigned" type="date" required />
+                </div>
+              </div>
+            </section>
+
+            <div class="actions">
+              <button type="button" class="btn-secondary" id="resetBtn">Reset Form</button>
+              <button type="button" class="btn-ghost" id="printCurrentBtn">Print Current Form</button>
+              <button type="submit" class="btn-primary" id="saveBtn">Save Client File</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel" id="recordsPanel">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2>Stored Client Files</h2>
+            <p>Search, review, print, edit, or remove locally saved intake records from the browser vault.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="field">
+            <label for="searchInput">Search records</label>
+            <input id="searchInput" type="text" placeholder="Search by client, character, CID, attorney, charges, or matter type" />
+          </div>
+          <div class="field">
+            <label for="statusFilter">Filter by case status</label>
+            <select id="statusFilter">
+              <option value="">All statuses</option>
+              <option value="Intake Received">Intake Received</option>
+              <option value="Awaiting Review">Awaiting Review</option>
+              <option value="Active">Active</option>
+              <option value="Hearing Scheduled">Hearing Scheduled</option>
+              <option value="Closed">Closed</option>
+              <option value="Declined">Declined</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sortBy">Sort by</label>
+            <select id="sortBy">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="priority">Priority</option>
+              <option value="client">Client name</option>
+            </select>
+          </div>
+        </div>
+        <div class="records" id="recordsList"></div>
+      </section>
+    </div>
+
+    <p class="footer-note">
+      Built as a standalone HTML interface for GitHub Pages. All submissions save to <strong>browser localStorage</strong> on the current device and browser only.
+    </p>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    const STORAGE_KEY = "ibraham_goldstein_law_office_records_v1";
+
+    const form = document.getElementById("clientForm");
+    const recordsList = document.getElementById("recordsList");
+    const searchInput = document.getElementById("searchInput");
+    const statusFilter = document.getElementById("statusFilter");
+    const sortBy = document.getElementById("sortBy");
+    const recordCount = document.getElementById("recordCount");
+    const editStatus = document.getElementById("editStatus");
+    const recordIdField = document.getElementById("recordId");
+    const editingBanner = document.getElementById("editingBanner");
+    const resetBtn = document.getElementById("resetBtn");
+    const printCurrentBtn = document.getElementById("printCurrentBtn");
+    const saveBtn = document.getElementById("saveBtn");
+    const toastWrap = document.getElementById("toastWrap");
+
+    const priorityOrder = {
+      "Urgent": 0,
+      "Executive": 1,
+      "High": 2,
+      "Standard": 3
+    };
+
+    function getRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function setRecords(records) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function escapeHtml(value = "") {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatDate(value) {
+      if (!value) return "—";
+      const date = new Date(value + "T00:00:00");
+      if (Number.isNaN(date.getTime())) return value;
+      return date.toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+      });
+    }
+
+    function formatCurrency(value) {
+      if (value === "" || value === null || value === undefined) return "—";
+      const num = Number(value);
+      if (Number.isNaN(num)) return value;
+      return new Intl.NumberFormat(undefined, {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 2
+      }).format(num);
+    }
+
+    function showToast(title, message) {
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.innerHTML = `<strong>${escapeHtml(title)}</strong><div>${escapeHtml(message)}</div>`;
+      toastWrap.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+      }, 2400);
+      setTimeout(() => toast.remove(), 2900);
+    }
+
+    function updateEditingUI() {
+      const editing = Boolean(recordIdField.value);
+      editStatus.textContent = editing ? "Editing File" : "New File";
+      saveBtn.textContent = editing ? "Update Client File" : "Save Client File";
+      if (editing) {
+        editingBanner.classList.add("active");
+        editingBanner.textContent = "Editing an existing client file. Saving will overwrite the selected record in the local vault.";
+      } else {
+        editingBanner.classList.remove("active");
+        editingBanner.textContent = "";
+      }
+    }
+
+    function formToRecord() {
+      const data = new FormData(form);
+      const now = new Date().toISOString();
+      const existingId = recordIdField.value;
+      const records = getRecords();
+      const existingRecord = records.find(r => r.id === existingId);
+
+      return {
+        id: existingId || crypto.randomUUID(),
+        createdAt: existingRecord?.createdAt || now,
+        updatedAt: now,
+        fullLegalName: data.get("fullLegalName")?.trim() || "",
+        preferredName: data.get("preferredName")?.trim() || "",
+        dateOfBirth: data.get("dateOfBirth") || "",
+        phoneNumber: data.get("phoneNumber")?.trim() || "",
+        emailAddress: data.get("emailAddress")?.trim() || "",
+        residentialAddress: data.get("residentialAddress")?.trim() || "",
+        occupation: data.get("occupation")?.trim() || "",
+        emergencyContact: data.get("emergencyContact")?.trim() || "",
+        governmentId: data.get("governmentId")?.trim() || "",
+        characterFullName: data.get("characterFullName")?.trim() || "",
+        characterPhoneNumber: data.get("characterPhoneNumber")?.trim() || "",
+        characterCid: data.get("characterCid")?.trim() || "",
+        employerBusiness: data.get("employerBusiness")?.trim() || "",
+        gangAffiliation: data.get("gangAffiliation")?.trim() || "",
+        priorCharges: data.get("priorCharges")?.trim() || "",
+        activeWarrants: data.get("activeWarrants") || "",
+        incarcerationStatus: data.get("incarcerationStatus") || "",
+        currentLocation: data.get("currentLocation")?.trim() || "",
+        requestType: data.get("requestType") || "",
+        incidentDate: data.get("incidentDate") || "",
+        arrestingOfficer: data.get("arrestingOfficer")?.trim() || "",
+        chargesFiled: data.get("chargesFiled")?.trim() || "",
+        courtDate: data.get("courtDate") || "",
+        opposingParty: data.get("opposingParty")?.trim() || "",
+        caseSummary: data.get("caseSummary")?.trim() || "",
+        desiredOutcome: data.get("desiredOutcome")?.trim() || "",
+        retainerAmount: data.get("retainerAmount") || "",
+        paymentStatus: data.get("paymentStatus") || "",
+        paymentMethod: data.get("paymentMethod") || "",
+        billingNotes: data.get("billingNotes")?.trim() || "",
+        outstandingBalance: data.get("outstandingBalance") || "",
+        priorityLevel: data.get("priorityLevel") || "",
+        assignedAttorney: data.get("assignedAttorney") || "",
+        caseStatus: data.get("caseStatus") || "",
+        internalNotes: data.get("internalNotes")?.trim() || "",
+        dateReceived: data.get("dateReceived") || "",
+        truthfulInfo: document.getElementById("truthfulInfo").checked,
+        noGuaranteeRepresentation: document.getElementById("noGuaranteeRepresentation").checked,
+        signature: data.get("signature")?.trim() || "",
+        dateSigned: data.get("dateSigned") || ""
+      };
+    }
+
+    function fillForm(record) {
+      Object.entries(record).forEach(([key, value]) => {
+        const element = document.getElementById(key);
+        if (!element) return;
+        if (element.type === "checkbox") {
+          element.checked = Boolean(value);
+        } else {
+          element.value = value ?? "";
+        }
+      });
+      recordIdField.value = record.id;
+      updateEditingUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetForm() {
+      form.reset();
+      recordIdField.value = "";
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById("dateReceived").value = today;
+      document.getElementById("dateSigned").value = today;
+      document.getElementById("activeWarrants").value = "No";
+      document.getElementById("incarcerationStatus").value = "Not Incarcerated";
+      document.getElementById("requestType").value = "Criminal Defense";
+      document.getElementById("paymentStatus").value = "Pending";
+      document.getElementById("paymentMethod").value = "Cash";
+      document.getElementById("priorityLevel").value = "Standard";
+      document.getElementById("assignedAttorney").value = "Ibraham Goldstein";
+      document.getElementById("caseStatus").value = "Intake Received";
+      updateEditingUI();
+    }
+
+    function saveRecord(record) {
+      const records = getRecords();
+      const index = records.findIndex(item => item.id === record.id);
+      if (index >= 0) {
+        records[index] = record;
+      } else {
+        records.unshift(record);
+      }
+      setRecords(records);
+      renderRecords();
+    }
+
+    function deleteRecord(id) {
+      const records = getRecords().filter(record => record.id !== id);
+      setRecords(records);
+      if (recordIdField.value === id) resetForm();
+      renderRecords();
+      showToast("Record Removed", "The client file has been deleted from local storage.");
+    }
+
+    function getFilteredRecords() {
+      const query = searchInput.value.trim().toLowerCase();
+      const status = statusFilter.value;
+      const sort = sortBy.value;
+      const records = [...getRecords()].filter(record => {
+        const haystack = [
+          record.fullLegalName,
+          record.preferredName,
+          record.characterFullName,
+          record.characterCid,
+          record.assignedAttorney,
+          record.requestType,
+          record.chargesFiled,
+          record.caseSummary,
+          record.opposingParty,
+          record.caseStatus,
+          record.priorityLevel,
+          record.phoneNumber,
+          record.emailAddress,
+          record.governmentId
+        ].join(" ").toLowerCase();
+
+        const matchesQuery = !query || haystack.includes(query);
+        const matchesStatus = !status || record.caseStatus === status;
+        return matchesQuery && matchesStatus;
+      });
+
+      records.sort((a, b) => {
+        if (sort === "oldest") return new Date(a.createdAt) - new Date(b.createdAt);
+        if (sort === "client") return a.fullLegalName.localeCompare(b.fullLegalName);
+        if (sort === "priority") {
+          return (priorityOrder[a.priorityLevel] ?? 99) - (priorityOrder[b.priorityLevel] ?? 99);
+        }
+        return new Date(b.updatedAt) - new Date(a.updatedAt);
+      });
+
+      return records;
+    }
+
+    function renderRecords() {
+      const records = getFilteredRecords();
+      recordCount.textContent = getRecords().length;
+
+      if (!records.length) {
+        recordsList.innerHTML = `
+          <div class="empty-state">
+            <strong style="display:block; color: var(--gold-soft); margin-bottom: 8px;">No matching client files found.</strong>
+            Start a new intake above, or adjust the search and status filters.
+          </div>
+        `;
+        return;
+      }
+
+      recordsList.innerHTML = records.map(record => {
+        const priorityClass = `priority-${(record.priorityLevel || "standard").toLowerCase()}`;
+        const caseStatusClass = `status-${(record.caseStatus || "").toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+        const incarcerationClass = (record.incarcerationStatus || "").toLowerCase().includes("serving") || (record.incarcerationStatus || "").toLowerCase().includes("detained")
+          ? "status-incarcerated"
+          : "";
+
+        return `
+          <article class="record">
+            <div class="record-top">
+              <div class="record-title">
+                <h3>${escapeHtml(record.characterFullName || record.fullLegalName || "Unnamed Client File")}</h3>
+                <div class="record-sub">
+                  <span>Character CID: ${escapeHtml(record.characterCid || "—")}</span>
+                  <span>Attorney: ${escapeHtml(record.assignedAttorney || "—")}</span>
+                  <span>Updated: ${escapeHtml(formatDate((record.updatedAt || "").slice(0, 10)))}</span>
+                </div>
+                <div class="badge-row">
+                  <span class="badge ${priorityClass}">${escapeHtml(record.priorityLevel || "Standard")}</span>
+                  <span class="badge ${caseStatusClass}">${escapeHtml(record.caseStatus || "Intake Received")}</span>
+                  <span class="badge ${incarcerationClass}">${escapeHtml(record.requestType || "Matter")}</span>
+                </div>
+              </div>
+              <div class="record-actions">
+                <button class="btn-secondary" type="button" onclick="editRecord('${record.id}')">Edit</button>
+                <button class="btn-ghost" type="button" onclick="printRecord('${record.id}')">Print</button>
+                <button class="btn-danger" type="button" onclick="confirmDelete('${record.id}')">Delete</button>
+              </div>
+            </div>
+            <div class="record-grid">
+              <div class="mini">
+                <span>Charges Filed</span>
+                <p>${escapeHtml(record.chargesFiled || "No charges listed")}</p>
+              </div>
+              <div class="mini">
+                <span>Desired Outcome</span>
+                <p>${escapeHtml(record.desiredOutcome || "No desired outcome entered")}</p>
+              </div>
+              <div class="mini">
+                <span>Payment</span>
+                <p>${escapeHtml(record.paymentStatus || "Pending")} · ${escapeHtml(record.paymentMethod || "—")}</p>
+              </div>
+              <div class="mini">
+                <span>Retainer / Balance</span>
+                <p>${escapeHtml(formatCurrency(record.retainerAmount))} / ${escapeHtml(formatCurrency(record.outstandingBalance))}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function getRecordById(id) {
+      return getRecords().find(record => record.id === id);
+    }
+
+    function editRecord(id) {
+      const record = getRecordById(id);
+      if (!record) return;
+      fillForm(record);
+      showToast("File Loaded", "The selected client file is ready for review and editing.");
+    }
+
+    function confirmDelete(id) {
+      const record = getRecordById(id);
+      const label = record?.fullLegalName || "this client file";
+      if (window.confirm(`Delete ${label} from local storage? This cannot be undone.`)) {
+        deleteRecord(id);
+      }
+    }
+
+    function buildPrintMarkup(record) {
+      const data = record || formToRecord();
+      const titleName = data.fullLegalName || data.characterFullName || "Client File";
+      return `
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <title>${escapeHtml(titleName)} | Case Print View</title>
+          <style>
+            body {
+              font-family: Inter, Arial, sans-serif;
+              margin: 0;
+              background: #f5f1ea;
+              color: #181512;
+              padding: 28px;
+            }
+            .card {
+              background: #fff;
+              border: 1px solid #dbc59c;
+              border-radius: 18px;
+              overflow: hidden;
+              box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            }
+            .head {
+              padding: 24px 28px;
+              background: linear-gradient(180deg, #1b1a18, #12110f);
+              color: #f7ecdb;
+            }
+            .head h1 { margin: 0; font-size: 28px; }
+            .head p { margin: 10px 0 0; color: #dac7a1; line-height: 1.6; }
+            .body { padding: 24px 28px 28px; }
+            .section { margin-bottom: 22px; }
+            .section h2 {
+              margin: 0 0 12px;
+              font-size: 14px;
+              letter-spacing: 0.15em;
+              text-transform: uppercase;
+              color: #8f6b3f;
+              border-bottom: 1px solid #e7dbc5;
+              padding-bottom: 8px;
+            }
+            .grid {
+              display: grid;
+              grid-template-columns: repeat(2, minmax(0,1fr));
+              gap: 12px;
+            }
+            .item {
+              border: 1px solid #eee2ce;
+              border-radius: 12px;
+              padding: 12px;
+              background: #fcfaf6;
+            }
+            .item span {
+              display: block;
+              font-size: 11px;
+              letter-spacing: 0.13em;
+              text-transform: uppercase;
+              color: #897861;
+              margin-bottom: 6px;
+            }
+            .item strong, .item p {
+              margin: 0;
+              font-size: 14px;
+              line-height: 1.6;
+              word-break: break-word;
+            }
+            .wide { grid-column: 1 / -1; }
+            .footer { margin-top: 18px; font-size: 12px; color: #6f6356; }
+            @media print {
+              body { background: #fff; padding: 0; }
+              .card { border: none; box-shadow: none; }
+            }
+          </style>
+        </head>
+        <body>
+          <div class="card">
+            <div class="head">
+              <h1>Ibraham Goldstein Law Office</h1>
+              <p>City Attorney / Private Criminal Defense<br/>Confidential client file print view for office handling, RP courtroom preparation, and internal legal review.</p>
+            </div>
+            <div class="body">
+
+              <div class="section">
+                <h2>Character Information</h2>
+                <div class="grid">
+                  <div class="item"><span>Character Full Name</span><strong>${escapeHtml(data.characterFullName || "—")}</strong></div>
+                  <div class="item"><span>Character Phone Number</span><strong>${escapeHtml(data.characterPhoneNumber || "—")}</strong></div>
+                  <div class="item"><span>Character CID / State ID</span><strong>${escapeHtml(data.characterCid || "—")}</strong></div>
+                  <div class="item"><span>Employer / Business</span><strong>${escapeHtml(data.employerBusiness || "—")}</strong></div>
+                  <div class="item"><span>Gang Affiliation</span><strong>${escapeHtml(data.gangAffiliation || "—")}</strong></div>
+                  <div class="item"><span>Prior Charges / Convictions</span><strong>${escapeHtml(data.priorCharges || "—")}</strong></div>
+                  <div class="item"><span>Active Warrants</span><strong>${escapeHtml(data.activeWarrants || "—")}</strong></div>
+                  <div class="item"><span>Incarceration Status</span><strong>${escapeHtml(data.incarcerationStatus || "—")}</strong></div>
+                </div>
+              </div>
+
+              <div class="section">
+                <h2>Legal Matter</h2>
+                <div class="grid">
+                  <div class="item"><span>Type of Request</span><strong>${escapeHtml(data.requestType || "—")}</strong></div>
+                  <div class="item"><span>Incident Date</span><strong>${escapeHtml(formatDate(data.incidentDate))}</strong></div>
+                  <div class="item"><span>Court Date</span><strong>${escapeHtml(formatDate(data.courtDate))}</strong></div>
+                  <div class="item"><span>Arresting Officer / Agency</span><strong>${escapeHtml(data.arrestingOfficer || "—")}</strong></div>
+                  <div class="item wide"><span>Charges Filed</span><p>${escapeHtml(data.chargesFiled || "—")}</p></div>
+                  <div class="item"><span>Opposing Party</span><strong>${escapeHtml(data.opposingParty || "—")}</strong></div>
+                  <div class="item"><span>Desired Outcome</span><strong>${escapeHtml(data.desiredOutcome || "—")}</strong></div>
+                  <div class="item wide"><span>Case Summary</span><p>${escapeHtml(data.caseSummary || "—")}</p></div>
+                </div>
+              </div>
+
+              <div class="section">
+                <h2>Retainer / Payment</h2>
+                <div class="grid">
+                  <div class="item"><span>Retainer Amount</span><strong>${escapeHtml(formatCurrency(data.retainerAmount))}</strong></div>
+                  <div class="item"><span>Payment Status</span><strong>${escapeHtml(data.paymentStatus || "—")}</strong></div>
+                  <div class="item"><span>Payment Method</span><strong>${escapeHtml(data.paymentMethod || "—")}</strong></div>
+                  <div class="item"><span>Outstanding Balance</span><strong>${escapeHtml(formatCurrency(data.outstandingBalance))}</strong></div>
+                  <div class="item wide"><span>Billing Notes</span><p>${escapeHtml(data.billingNotes || "—")}</p></div>
+                </div>
+              </div>
+
+              <div class="section">
+                <h2>Office Use</h2>
+                <div class="grid">
+                  <div class="item"><span>Priority Level</span><strong>${escapeHtml(data.priorityLevel || "—")}</strong></div>
+                  <div class="item"><span>Assigned Attorney</span><strong>${escapeHtml(data.assignedAttorney || "—")}</strong></div>
+                  <div class="item"><span>Case Status</span><strong>${escapeHtml(data.caseStatus || "—")}</strong></div>
+                  <div class="item"><span>Date Received</span><strong>${escapeHtml(formatDate(data.dateReceived))}</strong></div>
+                  <div class="item wide"><span>Internal Notes</span><p>${escapeHtml(data.internalNotes || "—")}</p></div>
+                </div>
+              </div>
+
+              <div class="section">
+                <h2>Agreements</h2>
+                <div class="grid">
+                  <div class="item"><span>Truthful Information Confirmed</span><strong>${data.truthfulInfo ? "Yes" : "No"}</strong></div>
+                  <div class="item"><span>No Representation Guarantee Acknowledged</span><strong>${data.noGuaranteeRepresentation ? "Yes" : "No"}</strong></div>
+                  <div class="item"><span>Signature</span><strong>${escapeHtml(data.signature || "—")}</strong></div>
+                  <div class="item"><span>Date Signed</span><strong>${escapeHtml(formatDate(data.dateSigned))}</strong></div>
+                </div>
+              </div>
+
+              <div class="footer">
+                Printed ${new Date().toLocaleString()} · Ibraham Goldstein Law Office · Confidential RP Office Record
+              </div>
+            </div>
+          </div>
+          <script>
+            window.onload = () => window.print();
+          <\/script>
+        </body>
+        </html>
+      `;
+    }
+
+    function openPrintWindow(markup) {
+      const win = window.open("", "_blank", "width=1000,height=800");
+      if (!win) {
+        alert("Pop-up blocked. Please allow pop-ups to use the print view.");
+        return;
+      }
+      win.document.open();
+      win.document.write(markup);
+      win.document.close();
+    }
+
+    function printRecord(id) {
+      const record = getRecordById(id);
+      if (!record) return;
+      openPrintWindow(buildPrintMarkup(record));
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const record = formToRecord();
+      const isEditing = Boolean(recordIdField.value);
+      saveRecord(record);
+      showToast(isEditing ? "Record Updated" : "Record Saved", isEditing ? "Client file changes have been stored successfully." : "A new client file has been added to the local vault.");
+      if (!isEditing) resetForm();
+      else recordIdField.value = record.id;
+      updateEditingUI();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if (recordIdField.value && !window.confirm("Clear the current edit session and reset the form?")) return;
+      resetForm();
+      showToast("Form Reset", "The intake form has been cleared and is ready for a new file.");
+    });
+
+    printCurrentBtn.addEventListener("click", () => {
+      if (!form.reportValidity()) return;
+      openPrintWindow(buildPrintMarkup());
+    });
+
+    [searchInput, statusFilter, sortBy].forEach(element => {
+      element.addEventListener("input", renderRecords);
+      element.addEventListener("change", renderRecords);
+    });
+
+    window.editRecord = editRecord;
+    window.confirmDelete = confirmDelete;
+    window.printRecord = printRecord;
+
+    resetForm();
+    renderRecords();
+  </script>
+</body>
+</html>
